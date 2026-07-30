@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chez Nous | Restaurant Gastronomique à Mimizan</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1b262c;
+            --secondary: #c5a059;
+            --secondary-hover: #b08d48;
+            --bg-light: #fdfbf7;
+            --bg-card: #ffffff;
+            --text-dark: #2b2b2b;
+            --text-muted: #666666;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .section-title p {
+            color: var(--secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 2px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border: 1px solid var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(27, 38, 44, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(27, 38, 44, 0.65), rgba(27, 38, 44, 0.65)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .hero-rating .stars {
+            color: #ffc107;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- Features Banner --- */
+        .features-bar {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 30px 0;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        /* --- À Propos --- */
+        .about {
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            display: block;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--secondary);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .team-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f4efe6;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .team-box h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* --- Menu Section --- */
+        .menu {
+            padding: 100px 0;
+            background-color: #f8f5f0;
+        }
+
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .menu-item-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .menu-item-badge {
+            font-size: 0.75rem;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 10px;
+        }
+
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* --- Avis Section --- */
+        .reviews {
+            padding: 100px 0;
+        }
+
+        .reviews-summary {
+            text-align: center;
+            margin-bottom: 50px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .big-rating {
+            font-size: 3.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stars-gold {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '\201C';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: rgba(197, 160, 89, 0.2);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .review-author h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .review-author span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .owner-reply {
+            background-color: var(--bg-light);
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border-left: 2px solid var(--secondary);
+            margin-top: 15px;
+        }
+
+        .owner-reply-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        /* --- Horaires & Contact --- */
+        .info-section {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-box h3 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .info-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hours-list li.today {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .contact-list i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .map-container {
+            margin-top: 25px;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #121a1e;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer a {
+            color: var(--secondary);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .about-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                margin-top: 20px;
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 250px;
+                height: 100vh;
+                background-color: var(--primary);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Chez <span>Nous</span></a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À Propos</a>
+                <a href="#menu">Menu</a>
+                <a href="#avis">Avis</a>
+                <a href="#contact">Contact & Horaires</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-rating">
+                <span class="stars"><i class="fas fa-star"></i> 4,9</span>
+                <span>(294 avis Google)</span>
+            </div>
+            <h1>Chez Nous</h1>
+            <p>Une cuisine intimiste, généreuse et raffinée au cœur de Mimizan. Produits de saison et passion du goût.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn">Découvrir le Menu</a>
+                <a href="tel:0558094129" class="btn btn-outline"><i class="fas fa-phone"></i> 05 58 09 41 29</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <i class="fas fa-utensils"></i>
+                <span>Repas sur place</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-leaf"></i>
+                <span>Producteurs locaux & saison</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-euro-sign"></i>
+                <span>20–30 € par personne</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-heart"></i>
+                <span>Cadre intimiste & classe</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- À Propos Section -->
+    <section class="about" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-title" style="text-align: left;">
+                        <p>Bienvenue</p>
+                        <h2>Notre Histoire & Philosophie</h2>
+                    </div>
+                    <p>Situé au cœur de Mimizan, le restaurant <strong>Chez Nous</strong> vous accueille dans un cadre intimiste, décoré avec sobriété et élégance. Nous croyons fermement qu'une carte minimaliste est le véritable gage de la fraîcheur et de la qualité.</p>
+                    <p>Chaque jour, nous sélectionnons soigneusement des produits de saison issus directement de nos producteurs locaux pour vous offrir une cuisine authentique, généreuse et sublimée dans le moindre détail.</p>
+                    
+                    <div class="team-box">
+                        <h4>Une équipe passionnée</h4>
+                        <p style="margin:0; font-style: italic;">"Au plaisir de vous accueillir très bientôt 'Chez Nous' !"</p>
+                        <p style="margin-top: 5px; font-weight: 600; color: var(--secondary);">— Aurélie, Mickael & Jordan</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Ambiance Restaurant Chez Nous">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <p>Carte Fait Maison</p>
+                <h2>Nos Plats Incontournables</h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Entrées -->
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Œuf Mollet <span class="menu-item-badge">Incontournable</span></span>
+                        </div>
+                        <p class="menu-item-desc">Œuf mollet parfait, crémé de champignons sauvages du pays et éclats de châtaignes perforées.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Œuf Parfait</span>
+                        </div>
+                        <p class="menu-item-desc">Cuit à basse température, velouté de saison aux herbes fraîches et émulsion à la fleur de sel.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Tabla de Embutidos</span>
+                        </div>
+                        <p class="menu-item-desc">Sélection raffinée de charcuteries locales et artisanales à partager.</p>
+                    </div>
+                </div>
+
+                <!-- Plats -->
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Pièce de Bœuf <span class="menu-item-badge">Chef</span></span>
+                        </div>
+                        <p class="menu-item-desc">Viande sélectionnée, poêlée à la perfection, jus réduit au thym frais et mousseline de pommes de terre.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Dos d'Églefin en Croûte d'Ail</span>
+                        </div>
+                        <p class="menu-item-desc">Dos d'églefin rôti, croûte croustillante à l'ail doux, fondue de poireaux et beurre blanc.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Poisson du Jour</span>
+                        </div>
+                        <p class="menu-item-desc">Arrivage de la pêche locale, légumes de saison glacés et sauce vierge aux agrumes.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Ensalada de Saison</span>
+                        </div>
+                        <p class="menu-item-desc">Salade fraîcheur, pignons de pin torréfiés, fromage frais local et vinaigrette de la maison.</p>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Comme un Tiramisu <span class="menu-item-badge">Gourmand</span></span>
+                        </div>
+                        <p class="menu-item-desc">Revisite moderne du classique, biscuit imbibé au café pur origine et crème mascarpone aérienne.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis Section -->
+    <section class="reviews" id="avis">
+        <div class="container">
+            <div class="section-title">
+                <p>Témoignages</p>
+                <h2>Ce que nos clients disent</h2>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="big-rating">4.9</div>
+                <div class="stars-gold">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>Basé sur <strong>294 avis Google</strong> vérifiés</p>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">L</div>
+                        <div class="review-author">
+                            <h4>Laurent De Fts</h4>
+                            <span>Local Guide · 93 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">Pour commencer, comment ne pas apprécier l'accueil et le service au top. Restaurant intimiste décoré avec sobriété et classe. Carte minimaliste un gage de qualité ! Et c'est bien ce qu'on a constaté durant tout le repas. En résumé Excellente adresse !</p>
+                    <div class="owner-reply">
+                        <div class="owner-reply-title">Réponse du propriétaire :</div>
+                        Merci beaucoup ☺️ Au plaisir de vous retrouver à nouveau « Chez Nous » — Aurélie, Mickael et Jordan
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">S</div>
+                        <div class="review-author">
+                            <h4>Sasha Garbay</h4>
+                            <span>5 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">Accueil parfait ! Personnel très agréable et souriant tout en restant parfaitement professionnel 😁 La cuisine impeccable les portions généreuses et la présentation magnifique tout...</p>
+                    <div class="owner-reply">
+                        <div class="owner-reply-title">Réponse du propriétaire :</div>
+                        Merci beaucoup 🙏 Au plaisir de vous accueillir à nouveau « Chez Nous » — Aurélie, Mickael et Jordan
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">J</div>
+                        <div class="review-author">
+                            <h4>Julie Sistenich</h4>
+                            <span>Local Guide · 11 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">Un restaurant où tout est pensé avec générosité dans le détail : de très belles et bonnes assiettes avec des produits de saisons des producteurs locaux...</p>
+                    <div class="owner-reply">
+                        <div class="owner-reply-title">Réponse du propriétaire :</div>
+                        Merci 🙏 😍😍 À bientôt « Chez Nous » — Aurélie, Mickael et Jordan
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Horaires -->
+    <section class="info-section" id="contact">
+        <div class="container">
+            <div class="info-grid">
+                <!-- Horaires -->
+                <div class="info-box">
+                    <h3>Horaires d'Ouverture</h3>
+                    <ul class="hours-list">
+                        <li><span>Lundi</span> <span>Fermé</span></li>
+                        <li><span>Mardi</span> <span>12:00–14:00 | 19:30–22:00</span></li>
+                        <li><span>Mercredi</span> <span>12:00–14:00 | 19:30–22:00</span></li>
+                        <li><span>Jeudi</span> <span>12:00–14:00 | 19:30–22:00</span></li>
+                        <li><span>Vendredi</span> <span>12:00–14:00 | 19:30–22:30</span></li>
+                        <li class="today"><span>Samedi</span> <span>12:00–14:00 | 19:30–22:30</span></li>
+                        <li><span>Dimanche</span> <span>Fermé</span></li>
+                    </ul>
+                </div>
+
+                <!-- Informations pratiques -->
+                <div class="info-box">
+                    <h3>Nous Trouver</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Adresse :</strong><br>
+                                17 Rue de l'Abbaye, 40200 Mimizan<br>
+                                <small style="color: rgba(255,255,255,0.6);">Code Plus: 6Q38+3X Mimizan</small>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Téléphone :</strong><br>
+                                <a href="tel:0558094129" style="color: var(--secondary);">05 58 09 41 29</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fab fa-facebook"></i>
+                            <div>
+                                <strong>Facebook :</strong><br>
+                                <a href="https://facebook.com" target="_blank" style="color: var(--secondary);">Rejoignez-nous sur Facebook</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2868.5143360205834!2d-1.2312674238029015!3d44.200632971083435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd517ff16e788e0d%3A0x889db496587c672b!2s17%20Rue%20de%20l&#39;Abbaye%2C%2040200%20Mimizan!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Restaurant Chez Nous - 17 Rue de l'Abbaye, Mimizan. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Changement de style du header au scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle du menu mobile
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fermer le menu mobile lors du clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
